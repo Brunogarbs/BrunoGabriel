@@ -125,55 +125,145 @@
       <button class="filter" data-cat="HTML/CSS/JS">HTML/CSS/JS</button>
     </div>
     <!-- grid -->
-    <div class="video-carousel">
-      <button class="carousel-btn left" onclick="prevVideo()">‹</button>
-      <div class="carousel-track">
-        <div class="video-wrapper" data-cat=".NET" onmouseenter="showModal(this)" onmouseleave="hideModal(this)">
-          <video src="assets/projetos/LigaDePg.mov" controls autoplay muted loop></video>
-          <div class="video-modal">
-            <a href="https://github.com/Brunogarbs/LigaDePG" target="_blank"><i data-feather="github"></i></a>
+    <div class="projetos-grid">
+      <article class="projeto" data-cat="React">
+        <img src="assets/projetos/capas/rachoo-app.jpg" width="1200" height="750" loading="lazy" alt="Tela do projeto Rachoo App">
+        <div class="projeto-info">
+          <h3>Rachoo App</h3>
+          <p>Divide os gastos de viagens, churrascos e outros eventos e calcula quem paga quem, com o PIX pronto.</p>
+          <ul class="projeto-tecs">
+            <li>React</li>
+            <li>Node.js</li>
+            <li>Express</li>
+            <li>Prisma</li>
+            <li>PostgreSQL</li>
+          </ul>
+          <div class="projeto-links">
+            <a href="https://rachooapp.com.br" class="principal" target="_blank" rel="noopener" aria-label="Ver site – Rachoo App"><i data-feather="external-link"></i>Ver site</a>
           </div>
         </div>
-        <div class="video-wrapper" data-cat="React" onmouseenter="showModal(this)" onmouseleave="hideModal(this)">
-          <video src="assets/projetos/CapsulaDoTempo.mov" controls autoplay muted loop></video>
-          <div class="video-modal">
-            <a href="https://github.com/Brunogarbs/CapsulaDoTempo" target="_blank"><i data-feather="github"></i></a>
-            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7348056737800773632/"
-              target="_blank"><i data-feather="linkedin"></i></a>
+      </article>
+      <article class="projeto" data-cat=".NET|React">
+        <img src="assets/projetos/capas/bolao-mega.jpg" width="1200" height="750" loading="lazy" alt="Tela do projeto Bolão Mega">
+        <div class="projeto-info">
+          <h3>Bolão Mega</h3>
+          <p>Organiza bolões da Mega-Sena entre amigos: convites, jogos, pagamentos por Pix, conferência do resultado e rateio.</p>
+          <ul class="projeto-tecs">
+            <li>.NET 9</li>
+            <li>PostgreSQL</li>
+            <li>Next.js</li>
+            <li>TypeScript</li>
+            <li>Docker</li>
+          </ul>
+          <div class="projeto-links">
+            <a href="https://bolao-mega-nine.vercel.app" class="principal" target="_blank" rel="noopener" aria-label="Ver site – Bolão Mega"><i data-feather="external-link"></i>Ver site</a>
+            <a href="https://github.com/Brunogarbs/bolao-mega" target="_blank" rel="noopener" aria-label="Código – Bolão Mega"><i data-feather="github"></i>Código</a>
           </div>
         </div>
-        <div class="video-wrapper" data-cat="Python" onmouseenter="showModal(this)" onmouseleave="hideModal(this)">
-          <video src="assets/projetos/CaseGol.mov" controls autoplay muted loop></video>
-          <div class="video-modal">
-            <a href="https://github.com/Brunogarbs/CaseGol" target="_blank"><i data-feather="github"></i></a>
+      </article>
+      <article class="projeto" data-cat="HTML/CSS/JS">
+        <img src="assets/projetos/capas/imperio.jpg" width="1200" height="750" loading="lazy" alt="Tela do projeto Império">
+        <div class="projeto-info">
+          <h3>Império</h3>
+          <p>Jogo de festa para um celular só: cada pessoa digita um nome secreto e vence quem conquistar a roda inteira.</p>
+          <ul class="projeto-tecs">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+          </ul>
+          <div class="projeto-links">
+            <a href="https://brunogarbs.github.io/Imperio/" class="principal" target="_blank" rel="noopener" aria-label="Ver site – Império"><i data-feather="external-link"></i>Ver site</a>
+            <a href="https://github.com/Brunogarbs/Imperio" target="_blank" rel="noopener" aria-label="Código – Império"><i data-feather="github"></i>Código</a>
           </div>
         </div>
-        <div class="video-wrapper" data-cat="HTML/CSS/JS" onmouseenter="showModal(this)" onmouseleave="hideModal(this)">
-          <video src="assets/projetos/GiulianaLuiza.mov" controls autoplay muted loop></video>
-          <div class="video-modal">
-            <a href="https://github.com/Brunogarbs/GiulianaLuiza" target="_blank"><i data-feather="github"></i></a>
+      </article>
+      <article class="projeto" data-cat="HTML/CSS/JS">
+        <video src="assets/projetos/GiulianaLuiza.mov" poster="assets/projetos/capas/giuliana-luiza.jpg" controls muted playsinline preload="none" aria-label="Demonstração do projeto Giuliana Luiza"></video>
+        <div class="projeto-info">
+          <h3>Giuliana Luiza</h3>
+          <p>Site profissional de uma psicóloga, com serviços, dúvidas frequentes, localização e agendamento pelo WhatsApp.</p>
+          <ul class="projeto-tecs">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+          </ul>
+          <div class="projeto-links">
+            <a href="https://giulianaluiza.com.br/" class="principal" target="_blank" rel="noopener" aria-label="Ver site – Giuliana Luiza"><i data-feather="external-link"></i>Ver site</a>
+            <a href="https://github.com/Brunogarbs/GiulianaLuiza" target="_blank" rel="noopener" aria-label="Código – Giuliana Luiza"><i data-feather="github"></i>Código</a>
           </div>
         </div>
-        <div class="video-wrapper" data-cat="React" onmouseenter="showModal(this)" onmouseleave="hideModal(this)">
-          <video src="assets/projetos/LetMeAsk.mov" controls autoplay muted loop></video>
-          <div class="video-modal">
-            <a href="https://github.com/Brunogarbs/RocketSeat" target="_blank"><i data-feather="github"></i></a>
-            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7352092318004297730/" target="_blank"><i
-                data-feather="linkedin"></i></a>
-
+      </article>
+      <article class="projeto" data-cat=".NET">
+        <video src="assets/projetos/LigaDePg.mov" poster="assets/projetos/capas/liga-de-pg.jpg" controls muted playsinline preload="none" aria-label="Demonstração do projeto Liga de PG"></video>
+        <div class="projeto-info">
+          <h3>Liga de PG</h3>
+          <p>Ranking e pontuação dos pequenos grupos de adolescentes da Igreja Batista do Morumbi.</p>
+          <ul class="projeto-tecs">
+            <li>.NET 9</li>
+            <li>Entity Framework</li>
+            <li>SQL Server</li>
+          </ul>
+          <div class="projeto-links">
+            <a href="https://github.com/Brunogarbs/LigaDePG" target="_blank" rel="noopener" aria-label="Código – Liga de PG"><i data-feather="github"></i>Código</a>
           </div>
         </div>
-      </div>
-
-      <button class="carousel-btn right" onclick="nextVideo()">›</button>
+      </article>
+      <article class="projeto" data-cat="React">
+        <video src="assets/projetos/LetMeAsk.mov" poster="assets/projetos/capas/let-me-ask.jpg" controls muted playsinline preload="none" aria-label="Demonstração do projeto Let Me Ask"></video>
+        <div class="projeto-info">
+          <h3>Let Me Ask</h3>
+          <p>Salas de perguntas que gravam e transcrevem o áudio da aula e respondem com inteligência artificial.</p>
+          <ul class="projeto-tecs">
+            <li>React</li>
+            <li>TypeScript</li>
+            <li>Fastify</li>
+            <li>PostgreSQL</li>
+            <li>Gemini</li>
+          </ul>
+          <div class="projeto-links">
+            <a href="https://github.com/Brunogarbs/RocketSeat" target="_blank" rel="noopener" aria-label="Código – Let Me Ask"><i data-feather="github"></i>Código</a>
+            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7352092318004297730/" target="_blank" rel="noopener" aria-label="Post – Let Me Ask"><i data-feather="linkedin"></i>Post</a>
+          </div>
+        </div>
+      </article>
+      <article class="projeto" data-cat="React">
+        <video src="assets/projetos/CapsulaDoTempo.mov" poster="assets/projetos/capas/capsula-do-tempo.jpg" controls muted playsinline preload="none" aria-label="Demonstração do projeto Cápsula do Tempo"></video>
+        <div class="projeto-info">
+          <h3>Cápsula do Tempo</h3>
+          <p>Guarda mensagens para o futuro e mostra cada uma quando chega a data de abertura.</p>
+          <ul class="projeto-tecs">
+            <li>React</li>
+            <li>Node.js</li>
+            <li>Express</li>
+            <li>PostgreSQL</li>
+          </ul>
+          <div class="projeto-links">
+            <a href="https://github.com/Brunogarbs/CapsulaDoTempo" target="_blank" rel="noopener" aria-label="Código – Cápsula do Tempo"><i data-feather="github"></i>Código</a>
+            <a href="https://www.linkedin.com/feed/update/urn:li:activity:7348056737800773632/" target="_blank" rel="noopener" aria-label="Post – Cápsula do Tempo"><i data-feather="linkedin"></i>Post</a>
+          </div>
+        </div>
+      </article>
+      <article class="projeto" data-cat="Python">
+        <video src="assets/projetos/CaseGol.mov" poster="assets/projetos/capas/case-gol.jpg" controls muted playsinline preload="none" aria-label="Demonstração do projeto Case GOL"></video>
+        <div class="projeto-info">
+          <h3>Case GOL</h3>
+          <p>Teste técnico da GOL Linhas Aéreas: filtros e gráficos interativos de RPK por mercado e período.</p>
+          <ul class="projeto-tecs">
+            <li>Python</li>
+            <li>Flask</li>
+            <li>HTML/CSS</li>
+          </ul>
+          <div class="projeto-links">
+            <a href="https://github.com/Brunogarbs/CaseGol" target="_blank" rel="noopener" aria-label="Código – Case GOL"><i data-feather="github"></i>Código</a>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
-
-
   <!-- ===== Contato ===== -->
   <section id="contato" class="container contato">
-    <h2>Concete-se comigo!</h2>
+    <h2>Conecte-se comigo!</h2>
     <a href="https://github.com/Brunogarbs/"> <i data-feather="github"></i>Bruno Gabriel da Silva</a>
     <a href="https://www.linkedin.com/in/bruno-gabriel-da-silva-9b529919a/"> <i data-feather="linkedin"></i>Bruno Gabriel da
       Silva</a>
