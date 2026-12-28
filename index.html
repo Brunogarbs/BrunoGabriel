@@ -3,131 +3,81 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bruno Gabriel | Full Stack</title>
+  <title>Bruno Gabriel | Full Stack</title>
+  <meta name="description" content="Portfólio de Bruno Gabriel, desenvolvedor full stack: sistemas para web e mobile em .NET, React, Node.js e Python.">
 
-    <!-- ===== CSS Icones ===== -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/feather-icons@4.29.2/dist/feather.min.css">
-    <!-- ===== CSS principal ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600&family=Gabarito:wght@500;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <!-- ===== Barra de navegação fixa ===== -->
+  <!-- ===== Topo ===== -->
   <header class="navbar">
-    <a href="#home" class="logo" onclick="toggleDarkMode(event)">Bruno Gabriel</a>
-    <nav id="nav">
+    <a href="#sobre" class="logo">Bruno Gabriel</a>
+    <nav id="nav" aria-label="Principal">
       <a href="#sobre">Sobre</a>
-      <a href="#tecnologias">Tecnologias</a>
       <a href="#projetos">Projetos</a>
+      <a href="#tecnologias">Habilidades</a>
       <a href="#contato">Contato</a>
     </nav>
-    <button id="btn-mobile" aria-label="Menu mobile">☰</button>
+    <button type="button" id="btn-tema" class="icone" aria-label="Usar tema escuro"><i data-feather="moon"></i></button>
+    <button type="button" id="btn-mobile" class="icone" aria-label="Menu" aria-controls="nav" aria-expanded="false"><i data-feather="menu"></i></button>
   </header>
 
-  <!-- ===== Hero ===== -->
-  <section id="home" class="hero">
-    <div class="hero-inner">
-      <h1>Olá, eu sou <span>Bruno Gabriel</span></h1>
-      <p class="typing">Desenvolvedor Full Stack</p>
-      <a href="#sobre" class="btn">Saiba Mais</a>
-    </div>
-  </section>
+  <main>
+    <!-- ===== Abertura: sobre mim ===== -->
+    <section id="sobre" class="secao sobre">
+      <img src="assets/img/perfil.png" width="433" height="381" alt="Bruno Gabriel sorrindo, de terno preto e camisa branca">
+      <div>
+        <h1>Oi, eu sou o Bruno Gabriel</h1>
+        <p>Sou apaixonado por tecnologia e inovação. Formado em Engenharia da Computação, atuo como desenvolvedor Full Stack, unindo o melhor do front-end e back-end para criar soluções práticas e elegantes para web e mobile.</p>
+        <p>Adoro transformar ideias em produtos digitais que fazem a diferença no dia a dia das pessoas, e estou sempre buscando aprender e me desafiar com novas tecnologias.</p>
+      </div>
+    </section>
 
-  <!-- ===== Sobre ===== -->
-  <section id="sobre" class="container">
-    <h2>Sobre Mim</h2>
-    <div class="sobre-grid">
-      <svg viewBox="0 0 250 250" xmlns="http://www.w3.org/2000/svg" 
-      width="390" height="390">
-        <!-- Definindo a máscara com um caminho orgânico -->
-        <mask id="mask0">
-          <path fill="#fff"
-            d="M190.312 36.4879C206.582 62.1187 201.309 102.826 182.328 134.186C163.346 
-            165.547 130.807 187.559 100.226 186.353C69.6454 185.297 41.0228 161.023 21.7403 
-            129.362C2.45775 97.8511 -7.48481 59.1033 6.67581 34.5279C20.9871 10.1032 59.7028 
-            -0.149132 97.9666 0.00163737C136.23 0.303176 174.193 10.857 190.312 36.4879Z">
-          </path>
-        </mask>
+    <!-- ===== Para quem faço ===== -->
+    <section id="para-quem" class="hero" style="--cor: var(--rachoo)">
+      <div>
+        <h2>Faço sistemas para</h2>
+        <ul class="publicos">
+          <li><button type="button" aria-pressed="true" data-cor="rachoo" data-capa="rachoo-app" data-nome="Rachoo App" data-link="https://rachooapp.com.br">quem racha o churrasco</button></li>
+          <li><button type="button" aria-pressed="false" data-cor="bolao" data-capa="bolao-mega" data-nome="Bolão Mega" data-link="https://bolao-mega-nine.vercel.app">o bolão dos amigos</button></li>
+          <li><button type="button" aria-pressed="false" data-cor="imperio" data-capa="imperio" data-nome="Império" data-link="https://brunogarbs.github.io/Imperio/">a noite de jogos</button></li>
+          <li><button type="button" aria-pressed="false" data-cor="giuliana" data-capa="giuliana-luiza" data-nome="Giuliana Luiza" data-link="https://giulianaluiza.com.br/">uma psicóloga</button></li>
+          <li><button type="button" aria-pressed="false" data-cor="liga" data-capa="liga-de-pg" data-nome="Liga de PG" data-link="https://github.com/Brunogarbs/LigaDePG" data-texto="Ver código">os adolescentes da igreja</button></li>
+        </ul>
+        <p class="apresentacao">Escolha uma linha para ver o que fiz.</p>
+      </div>
 
-        <!-- Aplicando a máscara -->
-        <g mask="url(#mask0)">
-          <image
-            class="home__blob-img"
-            x="0" y="0"
-            width="200"
-            height="200"
-            xlink:href="assets/img/perfil.png"
-            preserveAspectRatio="xMidYMid slice"
-          />
-        </g>
-      </svg>
-      <p class="sobre-text"></p>
-
-    </div>
-  </section>
-
-  <!-- ===== Tecnologias ===== -->
-  <section id="tecnologias" class="container">
-    <h2>Habilidades</h2>
-
-      <div class="skills-columns">
-        <!-- Coluna 1-->
-        <div class="skills-group">
-          <h3 class="skills-title frontend">⚡ Front‑End</h3>
-          <div class="badge frontend"><i data-feather="monitor"></i><span>HTML5</span></div>
-          <div class="badge frontend"><i data-feather="layers"></i><span>CSS / Tailwind</span></div>
-          <div class="badge frontend"><i data-feather="code"></i><span>JS / TypeScript</span></div>
-          <div class="badge frontend"><i data-feather="zap"></i><span>React</span></div>
+      <div class="vitrine" aria-live="polite">
+        <img id="vitrine-img" loading="lazy" src="assets/projetos/capas/rachoo-app.jpg" width="1200" height="750" alt="Tela do projeto Rachoo App">
+        <div class="vitrine-legenda">
+          <span id="vitrine-nome" class="vitrine-nome">Rachoo App</span>
+          <a id="vitrine-link" class="botao" href="https://rachooapp.com.br" target="_blank" rel="noopener"><i data-feather="external-link"></i><span id="vitrine-texto">Ver site</span></a>
         </div>
+      </div>
+    </section>
 
-        <!-- Coluna 2 -->
-        <div class="skills-group">
-          <h3 class="skills-title backend">🔧 Back‑End</h3>
-          <div class="badge backend"><i data-feather="cpu"></i><span>Python / Flask</span></div>
-          <div class="badge backend"><i data-feather="server"></i><span>Python / FastAPI</span></div>
-          <div class="badge backend"><i data-feather="terminal"></i><span>Node / Express</span></div>
-          <div class="badge backend"><i data-feather="box"></i><span>.NET</span></div>
-          <div class="badge backend"><i data-feather="shuffle"></i><span>REST / GraphQL</span></div>
-        </div>
-
-        <!-- Coluna 3 -->
-        <div class="skills-group">
-          <h3 class="skills-title database">💾 Bancos &amp; Dados</h3>
-          <div class="badge database"><i data-feather="database"></i><span>SQL Server</span></div>
-          <div class="badge database"><i data-feather="database"></i><span>PostgreSQL</span></div>
-          <div class="badge database"><i data-feather="table"></i><span>Baserow</span></div>
-        </div>
-        
-          <!-- Coluna 4 -->
-        <div class="skills-group">
-          <h3 class="skills-title devops" style="margin-top: 2rem;">🚀 DevOps &amp; Ferramentas</h3>
-          <div class="badge devops"><i data-feather="package"></i><span>Docker</span></div>
-          <div class="badge devops"><i data-feather="git-branch"></i><span>Git &amp; GitHub</span></div>
-          <div class="badge devops"><i data-feather="code"></i><span>VS Code</span></div>
-          <div class="badge devops"><i data-feather="codesandbox"></i><span>Visual Studio 2022</span></div>
+    <!-- ===== Projetos ===== -->
+    <section id="projetos" class="secao">
+      <div class="projetos-topo">
+        <h2>Projetos</h2>
+        <div class="filters" role="group" aria-label="Filtrar por tecnologia">
+        <button type="button" class="filter active" data-cat="all" aria-pressed="true">Todos</button>
+        <button type="button" class="filter" data-cat=".NET" aria-pressed="false">.NET</button>
+        <button type="button" class="filter" data-cat="React" aria-pressed="false">React</button>
+        <button type="button" class="filter" data-cat="Python" aria-pressed="false">Python</button>
+        <button type="button" class="filter" data-cat="HTML/CSS/JS" aria-pressed="false">HTML/CSS/JS</button>
         </div>
       </div>
 
-</div>
-
-
-  </section>
-
-  <!-- ===== Portfólio ===== -->
-  <section id="projetos" class="container">
-    <h2>Projetos</h2>
-    <!-- Filtros-->
-    <div class="filters">
-      <button class="filter active" data-cat="all">Todos</button>
-      <button class="filter" data-cat=".NET">.NET</button>
-      <button class="filter" data-cat="React">React</button>
-      <button class="filter" data-cat="Python">Python</button>
-      <button class="filter" data-cat="HTML/CSS/JS">HTML/CSS/JS</button>
-    </div>
-    <!-- grid -->
-    <div class="projetos-grid">
-      <article class="projeto" data-cat="React">
-        <img src="assets/projetos/capas/rachoo-app.jpg" width="1200" height="750" loading="lazy" alt="Tela do projeto Rachoo App">
+      <div class="projetos-grid">
+      <article class="projeto destaque" style="--cor: var(--rachoo)" data-cat="React">
+        <div class="projeto-tela">
+          <img src="assets/projetos/capas/rachoo-app.jpg" width="1200" height="750" loading="lazy" alt="Tela do projeto Rachoo App">
+        </div>
         <div class="projeto-info">
           <h3>Rachoo App</h3>
           <p>Divide os gastos de viagens, churrascos e outros eventos e calcula quem paga quem, com o PIX pronto.</p>
@@ -139,12 +89,14 @@
             <li>PostgreSQL</li>
           </ul>
           <div class="projeto-links">
-            <a href="https://rachooapp.com.br" class="principal" target="_blank" rel="noopener" aria-label="Ver site – Rachoo App"><i data-feather="external-link"></i>Ver site</a>
+            <a href="https://rachooapp.com.br" class="botao" target="_blank" rel="noopener" aria-label="Ver site – Rachoo App"><i data-feather="external-link"></i>Ver site</a>
           </div>
         </div>
       </article>
-      <article class="projeto" data-cat=".NET|React">
-        <img src="assets/projetos/capas/bolao-mega.jpg" width="1200" height="750" loading="lazy" alt="Tela do projeto Bolão Mega">
+      <article class="projeto destaque" style="--cor: var(--bolao)" data-cat=".NET|React">
+        <div class="projeto-tela">
+          <img src="assets/projetos/capas/bolao-mega.jpg" width="1200" height="750" loading="lazy" alt="Tela do projeto Bolão Mega">
+        </div>
         <div class="projeto-info">
           <h3>Bolão Mega</h3>
           <p>Organiza bolões da Mega-Sena entre amigos: convites, jogos, pagamentos por Pix, conferência do resultado e rateio.</p>
@@ -156,13 +108,15 @@
             <li>Docker</li>
           </ul>
           <div class="projeto-links">
-            <a href="https://bolao-mega-nine.vercel.app" class="principal" target="_blank" rel="noopener" aria-label="Ver site – Bolão Mega"><i data-feather="external-link"></i>Ver site</a>
+            <a href="https://bolao-mega-nine.vercel.app" class="botao" target="_blank" rel="noopener" aria-label="Ver site – Bolão Mega"><i data-feather="external-link"></i>Ver site</a>
             <a href="https://github.com/Brunogarbs/bolao-mega" target="_blank" rel="noopener" aria-label="Código – Bolão Mega"><i data-feather="github"></i>Código</a>
           </div>
         </div>
       </article>
-      <article class="projeto" data-cat="HTML/CSS/JS">
-        <img src="assets/projetos/capas/imperio.jpg" width="1200" height="750" loading="lazy" alt="Tela do projeto Império">
+      <article class="projeto" style="--cor: var(--imperio)" data-cat="HTML/CSS/JS">
+        <div class="projeto-tela">
+          <img src="assets/projetos/capas/imperio.jpg" width="1200" height="750" loading="lazy" alt="Tela do projeto Império">
+        </div>
         <div class="projeto-info">
           <h3>Império</h3>
           <p>Jogo de festa para um celular só: cada pessoa digita um nome secreto e vence quem conquistar a roda inteira.</p>
@@ -172,13 +126,15 @@
             <li>JavaScript</li>
           </ul>
           <div class="projeto-links">
-            <a href="https://brunogarbs.github.io/Imperio/" class="principal" target="_blank" rel="noopener" aria-label="Ver site – Império"><i data-feather="external-link"></i>Ver site</a>
+            <a href="https://brunogarbs.github.io/Imperio/" class="botao" target="_blank" rel="noopener" aria-label="Ver site – Império"><i data-feather="external-link"></i>Ver site</a>
             <a href="https://github.com/Brunogarbs/Imperio" target="_blank" rel="noopener" aria-label="Código – Império"><i data-feather="github"></i>Código</a>
           </div>
         </div>
       </article>
-      <article class="projeto" data-cat="HTML/CSS/JS">
-        <video src="assets/projetos/GiulianaLuiza.mov" poster="assets/projetos/capas/giuliana-luiza.jpg" controls muted playsinline preload="none" aria-label="Demonstração do projeto Giuliana Luiza"></video>
+      <article class="projeto" style="--cor: var(--giuliana)" data-cat="HTML/CSS/JS">
+        <div class="projeto-tela">
+          <video src="assets/projetos/GiulianaLuiza.mov" poster="assets/projetos/capas/giuliana-luiza.jpg" controls muted playsinline preload="none" aria-label="Demonstração do projeto Giuliana Luiza"></video>
+        </div>
         <div class="projeto-info">
           <h3>Giuliana Luiza</h3>
           <p>Site profissional de uma psicóloga, com serviços, dúvidas frequentes, localização e agendamento pelo WhatsApp.</p>
@@ -188,13 +144,15 @@
             <li>JavaScript</li>
           </ul>
           <div class="projeto-links">
-            <a href="https://giulianaluiza.com.br/" class="principal" target="_blank" rel="noopener" aria-label="Ver site – Giuliana Luiza"><i data-feather="external-link"></i>Ver site</a>
+            <a href="https://giulianaluiza.com.br/" class="botao" target="_blank" rel="noopener" aria-label="Ver site – Giuliana Luiza"><i data-feather="external-link"></i>Ver site</a>
             <a href="https://github.com/Brunogarbs/GiulianaLuiza" target="_blank" rel="noopener" aria-label="Código – Giuliana Luiza"><i data-feather="github"></i>Código</a>
           </div>
         </div>
       </article>
-      <article class="projeto" data-cat=".NET">
-        <video src="assets/projetos/LigaDePg.mov" poster="assets/projetos/capas/liga-de-pg.jpg" controls muted playsinline preload="none" aria-label="Demonstração do projeto Liga de PG"></video>
+      <article class="projeto" style="--cor: var(--liga)" data-cat=".NET">
+        <div class="projeto-tela">
+          <video src="assets/projetos/LigaDePg.mov" poster="assets/projetos/capas/liga-de-pg.jpg" controls muted playsinline preload="none" aria-label="Demonstração do projeto Liga de PG"></video>
+        </div>
         <div class="projeto-info">
           <h3>Liga de PG</h3>
           <p>Ranking e pontuação dos pequenos grupos de adolescentes da Igreja Batista do Morumbi.</p>
@@ -208,8 +166,10 @@
           </div>
         </div>
       </article>
-      <article class="projeto" data-cat="React">
-        <video src="assets/projetos/LetMeAsk.mov" poster="assets/projetos/capas/let-me-ask.jpg" controls muted playsinline preload="none" aria-label="Demonstração do projeto Let Me Ask"></video>
+      <article class="projeto" style="--cor: var(--letmeask)" data-cat="React">
+        <div class="projeto-tela">
+          <video src="assets/projetos/LetMeAsk.mov" poster="assets/projetos/capas/let-me-ask.jpg" controls muted playsinline preload="none" aria-label="Demonstração do projeto Let Me Ask"></video>
+        </div>
         <div class="projeto-info">
           <h3>Let Me Ask</h3>
           <p>Salas de perguntas que gravam e transcrevem o áudio da aula e respondem com inteligência artificial.</p>
@@ -226,8 +186,10 @@
           </div>
         </div>
       </article>
-      <article class="projeto" data-cat="React">
-        <video src="assets/projetos/CapsulaDoTempo.mov" poster="assets/projetos/capas/capsula-do-tempo.jpg" controls muted playsinline preload="none" aria-label="Demonstração do projeto Cápsula do Tempo"></video>
+      <article class="projeto" style="--cor: var(--capsula)" data-cat="React">
+        <div class="projeto-tela">
+          <video src="assets/projetos/CapsulaDoTempo.mov" poster="assets/projetos/capas/capsula-do-tempo.jpg" controls muted playsinline preload="none" aria-label="Demonstração do projeto Cápsula do Tempo"></video>
+        </div>
         <div class="projeto-info">
           <h3>Cápsula do Tempo</h3>
           <p>Guarda mensagens para o futuro e mostra cada uma quando chega a data de abertura.</p>
@@ -243,8 +205,10 @@
           </div>
         </div>
       </article>
-      <article class="projeto" data-cat="Python">
-        <video src="assets/projetos/CaseGol.mov" poster="assets/projetos/capas/case-gol.jpg" controls muted playsinline preload="none" aria-label="Demonstração do projeto Case GOL"></video>
+      <article class="projeto" style="--cor: var(--gol)" data-cat="Python">
+        <div class="projeto-tela">
+          <video src="assets/projetos/CaseGol.mov" poster="assets/projetos/capas/case-gol.jpg" controls muted playsinline preload="none" aria-label="Demonstração do projeto Case GOL"></video>
+        </div>
         <div class="projeto-info">
           <h3>Case GOL</h3>
           <p>Teste técnico da GOL Linhas Aéreas: filtros e gráficos interativos de RPK por mercado e período.</p>
@@ -258,28 +222,44 @@
           </div>
         </div>
       </article>
+      </div>
+    </section>
+
+    <!-- ===== Habilidades ===== -->
+    <section id="tecnologias" class="secao habilidades">
+      <h2>Habilidades</h2>
+      <dl>
+      <div>
+        <dt>Front-end</dt>
+        <dd>HTML5, CSS, Tailwind, JavaScript, TypeScript, React</dd>
+      </div>
+      <div>
+        <dt>Back-end</dt>
+        <dd>.NET, Python com Flask e FastAPI, Node.js com Express, REST e GraphQL</dd>
+      </div>
+      <div>
+        <dt>Bancos de dados</dt>
+        <dd>SQL Server, PostgreSQL, Baserow</dd>
+      </div>
+      <div>
+        <dt>DevOps e ferramentas</dt>
+        <dd>Docker, Git e GitHub, VS Code, Visual Studio 2022</dd>
+      </div>
+      </dl>
+    </section>
+  </main>
+
+  <!-- ===== Contato e rodapé ===== -->
+  <section id="contato" class="contato">
+    <h2>Conecte-se comigo</h2>
+    <div class="contato-links">
+      <a class="botao" href="https://www.linkedin.com/in/bruno-gabriel-da-silva-9b529919a/" target="_blank" rel="noopener"><i data-feather="linkedin"></i>LinkedIn</a>
+      <a class="botao" href="https://github.com/Brunogarbs/" target="_blank" rel="noopener"><i data-feather="github"></i>GitHub</a>
     </div>
+    <footer>© 2026 Bruno Gabriel. Todos os direitos reservados.</footer>
   </section>
 
-  <!-- ===== Contato ===== -->
-  <section id="contato" class="container contato">
-    <h2>Conecte-se comigo!</h2>
-    <a href="https://github.com/Brunogarbs/"> <i data-feather="github"></i>Bruno Gabriel da Silva</a>
-    <a href="https://www.linkedin.com/in/bruno-gabriel-da-silva-9b529919a/"> <i data-feather="linkedin"></i>Bruno Gabriel da
-      Silva</a>
-  </section>
-
-  <!-- ===== Rodapé ===== -->
-  <footer>
-    © 2025 Bruno Gabriel – Todos os direitos reservados
-  </footer>
-
-  <!-- ===== JS principal ===== -->
-  <script src="js/script.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/feather-icons@4.29.2/dist/feather.min.js"></script>
-  <script>
-    feather.replace();
-  </script>
+  <script src="js/script.js"></script>
 </body>
-
 </html>

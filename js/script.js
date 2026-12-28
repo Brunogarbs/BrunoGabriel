@@ -1,55 +1,72 @@
-// ===== Menu mobile =====
+// ===== Menu no celular ===== //
 const btnMobile = document.getElementById('btn-mobile');
 const nav = document.getElementById('nav');
 
-btnMobile.addEventListener('click', () => {
-  nav.classList.toggle('active');
+function abrirMenu(aberto) {
+  nav.classList.toggle('active', aberto);
+  btnMobile.setAttribute('aria-expanded', aberto);
+}
+
+btnMobile.addEventListener('click', () => abrirMenu(!nav.classList.contains('active')));
+nav.addEventListener('click', e => {
+  if (e.target.closest('a')) abrirMenu(false);
 });
 
-// ====== Scroll ===== //
-document.querySelectorAll('a[href^="#"]').forEach(link => {
-  link.addEventListener('click', e => {
-    const target = document.querySelector(link.getAttribute('href'));
-    if (!target) return;
-    e.preventDefault();
-    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+// ===== Tema claro e escuro ===== //
+const btnTema = document.getElementById('btn-tema');
+
+function aplicarTema(escuro) {
+  document.body.classList.toggle('dark-mode', escuro);
+  btnTema.setAttribute('aria-label', escuro ? 'Usar tema claro' : 'Usar tema escuro');
+}
+
+// O navegador pode bloquear o localStorage; nesse caso o tema só não fica guardado
+let temaSalvo = null;
+try { temaSalvo = localStorage.getItem('tema'); } catch { }
+aplicarTema(temaSalvo ? temaSalvo === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches);
+
+btnTema.addEventListener('click', () => {
+  const escuro = !document.body.classList.contains('dark-mode');
+  aplicarTema(escuro);
+  try { localStorage.setItem('tema', escuro ? 'escuro' : 'claro'); } catch { }
+});
+
+// ===== Faço sistemas para: cada público mostra o projeto feito para ele ===== //
+const hero = document.getElementById('para-quem');
+const vitrineImg = document.getElementById('vitrine-img');
+const vitrineNome = document.getElementById('vitrine-nome');
+const vitrineLink = document.getElementById('vitrine-link');
+const vitrineTexto = document.getElementById('vitrine-texto');
+const publicos = document.querySelectorAll('.publicos button');
+
+publicos.forEach(btn => {
+  btn.addEventListener('click', () => {
+    publicos.forEach(b => b.setAttribute('aria-pressed', b === btn));
+
+    const { cor, capa, nome, link, texto } = btn.dataset;
+    hero.style.setProperty('--cor', `var(--${cor})`);
+    vitrineImg.src = `assets/projetos/capas/${capa}.jpg`;
+    vitrineImg.alt = `Tela do projeto ${nome}`;
+    vitrineNome.textContent = nome;
+    vitrineLink.href = link;
+    vitrineTexto.textContent = texto || 'Ver site';
   });
 });
 
-// ===== Efeito Digitação ===== //
-const texto = `Oi, eu sou o Bruno Gabriel e sou apaixonado por tecnologia e inovação. 
-Formado em Engenharia da Computação, atuo como desenvolvedor Full Stack, unindo o melhor do front-end e back-end 
-para criar soluções práticas e elegantes para web e mobile. 
-Adoro transformar ideias em produtos digitais que fazem a diferença no dia a dia das pessoas — e estou sempre buscando aprender e me desafiar com novas tecnologias.`;
-
-const elemento = document.querySelector('.sobre-grid p');
-elemento.textContent = '';
-elemento.classList.add('typing');
-
-let i = 0;
-function digitar() {
-  if (i < texto.length) {
-    elemento.textContent += texto.charAt(i);
-    i++;
-    setTimeout(digitar, 40);
-  } else {
-    elemento.classList.remove('typing');
-  }
-}
-
-digitar();
-
-
 // ===== Filtros de projetos ===== //
 const filters = document.querySelectorAll('.filter');
+const grid = document.querySelector('.projetos-grid');
 const projetos = document.querySelectorAll('.projeto');
 
 filters.forEach(btn => {
   btn.addEventListener('click', () => {
-    document.querySelector('.filter.active')?.classList.remove('active');
-    btn.classList.add('active');
+    filters.forEach(b => {
+      b.classList.toggle('active', b === btn);
+      b.setAttribute('aria-pressed', b === btn);
+    });
 
     const cat = btn.dataset.cat;
+    grid.classList.toggle('filtrado', cat !== 'all');
 
     projetos.forEach(projeto => {
       // Um projeto pode ter mais de uma categoria, separadas por "|"
@@ -60,19 +77,23 @@ filters.forEach(btn => {
   });
 });
 
-// ===== Dark Mode ===== //
-function toggleDarkMode(event) {
-  event.preventDefault(); // impede o scroll imediato para #home
-  document.body.classList.toggle('dark-mode');
+// ===== Vídeos: os controles só aparecem depois do play ===== //
+document.querySelectorAll('.projeto video').forEach(video => {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'assistir';
+  btn.innerHTML = '<i data-feather="play"></i>Assistir ao vídeo';
+  video.controls = false;
+  video.after(btn);
 
-  // scroll suave manual para #home
-  const homeSection = document.querySelector('#home');
-  if (homeSection) {
-    homeSection.scrollIntoView({ behavior: 'smooth' });
-  }
-}
+  btn.addEventListener('click', () => {
+    btn.remove();
+    video.controls = true;
+    video.classList.add('tocando');
+    video.focus();
+    video.play();
+  });
+});
 
-
-
-
-
+// Ícones (vêm de um CDN: se ele falhar, a página continua funcionando)
+window.feather?.replace();
