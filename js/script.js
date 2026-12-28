@@ -17,7 +17,7 @@ document.querySelectorAll('a[href^="#"]').forEach(link => {
 });
 
 // ===== Efeito Digitação ===== //
-const texto = `Oi, eu sou o Bruno Gabriel, tenho 23 anos e sou apaixonado por tecnologia e inovação. 
+const texto = `Oi, eu sou o Bruno Gabriel e sou apaixonado por tecnologia e inovação. 
 Formado em Engenharia da Computação, atuo como desenvolvedor Full Stack, unindo o melhor do front-end e back-end 
 para criar soluções práticas e elegantes para web e mobile. 
 Adoro transformar ideias em produtos digitais que fazem a diferença no dia a dia das pessoas — e estou sempre buscando aprender e me desafiar com novas tecnologias.`;
@@ -40,56 +40,9 @@ function digitar() {
 digitar();
 
 
-// ===== Carrossel de vídeos ===== //
-let currentIndex = 0;
-const track = document.querySelector('.carousel-track');
-const videos = document.querySelectorAll('.carousel-track video');
-
-function updateCarousel() {
-  const visibleVideos = Array.from(document.querySelectorAll('.video-wrapper'))
-    .filter(v => v.style.display !== 'none');
-
-  if (visibleVideos.length === 0) return;
-
-  const videoWidth = visibleVideos[0].offsetWidth + 16;
-
-  track.style.transform = `translateX(-${currentIndex * videoWidth}px)`;
-}
-
-function nextVideo() {
-  const visibleVideos = Array.from(document.querySelectorAll('.video-wrapper'))
-    .filter(v => v.style.display !== 'none');
-
-  if (visibleVideos.length === 0) return; // Nenhum vídeo visível
-
-  if (currentIndex < visibleVideos.length - 1) {
-    currentIndex++;
-    updateCarousel();
-  }
-}
-
-function prevVideo() {
-  if (currentIndex > 0) {
-    currentIndex--;
-    updateCarousel();
-  }
-}
-window.addEventListener('resize', updateCarousel);
-
-// ===== MODAL =====//
-function showModal(wrapper) {
-  const modal = wrapper.querySelector('.video-modal');
-  modal.style.opacity = '1';
-}
-
-function hideModal(wrapper) {
-  const modal = wrapper.querySelector('.video-modal');
-  modal.style.opacity = '0';
-}
-
-//===== FIltros ======//
+// ===== Filtros de projetos ===== //
 const filters = document.querySelectorAll('.filter');
-const wrappers = document.querySelectorAll('.video-wrapper');
+const projetos = document.querySelectorAll('.projeto');
 
 filters.forEach(btn => {
   btn.addEventListener('click', () => {
@@ -98,13 +51,11 @@ filters.forEach(btn => {
 
     const cat = btn.dataset.cat;
 
-    // Resetar carrossel
-    currentIndex = 0;
-    updateCarousel();
-
-    wrappers.forEach(wrapper => {
-      const match = cat === 'all' || wrapper.dataset.cat === cat;
-      wrapper.style.display = match ? 'block' : 'none';
+    projetos.forEach(projeto => {
+      // Um projeto pode ter mais de uma categoria, separadas por "|"
+      const match = cat === 'all' || projeto.dataset.cat.split('|').includes(cat);
+      projeto.hidden = !match;
+      if (!match) projeto.querySelector('video')?.pause();
     });
   });
 });
