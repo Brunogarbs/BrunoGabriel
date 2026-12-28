@@ -249,81 +249,96 @@ a {
 }
 
 /* Grid de projetos */
-.video-carousel {
-  position: relative;
-  max-width: 800px;
-  margin: auto;
+.projetos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.projeto {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 12px;
   overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .08);
 }
 
-.carousel-track {
+.projeto[hidden] {
+  display: none;
+}
+
+.projeto > img,
+.projeto > video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  background: #111;
+}
+
+.projeto-info {
   display: flex;
-  transition: transform 0.4s ease-in-out;
-  gap: 1rem;
+  flex-direction: column;
+  flex: 1;
+  gap: .8rem;
+  padding: 1.25rem;
 }
 
-.carousel-track video {
-  width: 800px;
-  border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-  cursor: pointer;
+.projeto-info p {
+  line-height: 1.5;
+  color: #555;
 }
 
-.carousel-btn {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(0, 0, 0, 0.5);
-  color: white;
-  font-size: 2rem;
-  padding: 10px;
-  border: none;
-  cursor: pointer;
-  z-index: 2;
-}
-
-.carousel-btn.left {
-  left: 10px;
-}
-
-.carousel-btn.right {
-  right: 10px;
-}
-
-.video-wrapper {
-  position: relative;
-}
-
-.video-modal {
-  position: absolute;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.6);
+.projeto-tecs {
   display: flex;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: .4rem;
+  list-style: none;
+}
+
+.projeto-tecs li {
+  padding: .2rem .6rem;
+  border-radius: 50px;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: .8rem;
+}
+
+.projeto-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin-top: auto;
+}
+
+.projeto-links a {
+  display: inline-flex;
   align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.3s;
-  border-radius: 12px;
+  gap: .4rem;
+  padding: .5rem .8rem;
+  border-radius: 8px;
+  background: #e9ecef;
+  color: #1a1a1a;
+  font-size: .9rem;
+  font-weight: 600;
+  transition: opacity .3s;
 }
 
-.video-modal a {
-  color: white;
-  background: #0077b5;
-  /* Azul LinkedIn */
-  padding: 0.5rem 1rem;
-  border-radius: 5px;
-  text-decoration: none;
-  font-weight: bold;
+.projeto-links a.principal {
+  background: #0d6efd;
+  color: #fff;
 }
 
-.video-modal a:first-child {
-  background: #333;
-  /* GitHub preto */
+.projeto-links a:hover {
+  opacity: .85;
 }
 
-.video-wrapper:hover .video-modal {
-  opacity: 1;
+.projeto-links svg {
+  width: 16px;
+  height: 16px;
 }
 
 /* Filtros */
@@ -446,13 +461,6 @@ footer {
 
 /* ===== Responsividade ===== */
 
-/* Para tablets e telas médias */
-@media (max-width: 1024px) {
-  .carousel-track video {
-    width: 600px;
-  }
-}
-
 /* Para tablets menores e smartphones landscape */
 @media (max-width: 768px) {
   #btn-mobile {
@@ -498,10 +506,6 @@ footer {
   border-right: none;
   max-width: 60%;
 }
-  .carousel-track video {
-    width: 100vw;
-  }
-
   .skills-columns {
     grid-template-columns: 1fr;
     padding: 0;
@@ -520,14 +524,6 @@ footer {
 
 /* Para smartphones portrait */
 @media (max-width: 480px) {
-  .carousel-track video {
-    width: 83vw;
-    }
-    
-    .video-modal {
-      display: none;
-    }
-
   .btn {
     padding: 0.6rem 1.2rem;
     font-size: 0.9rem;
@@ -621,21 +617,28 @@ body.dark-mode .sobre-grid p {
   color: #f0f0f0;
 }
 
-body.dark-mode .carousel-btn {
-  background: rgba(255, 255, 255, 0.2);
-  color: #fff;
+body.dark-mode .projeto {
+  background: #222;
+  box-shadow: none;
 }
 
-body.dark-mode .video-modal a {
-  color: white;
+body.dark-mode .projeto-info p {
+  color: #ccc;
 }
 
-body.dark-mode .video-modal a:first-child {
-  background: #555;
+body.dark-mode .projeto-tecs li {
+  background: #333;
+  color: #c7d2fe;
 }
 
-body.dark-mode .video-modal a:hover {
-  opacity: 0.85;
+body.dark-mode .projeto-links a {
+  background: #3a3a3a;
+  color: #f0f0f0;
+}
+
+body.dark-mode .projeto-links a.principal {
+  background: var(--primary);
+  color: #000;
 }
 
 body.dark-mode .filters .filter {
